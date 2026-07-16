@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Una pregunta...</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    background:linear-gradient(135deg,#ff9ecf,#ffd6e7);
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+.contenedor{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+h1{
+    color:white;
+    font-size:38px;
+    text-shadow:2px 2px 6px #ff4d88;
+}
+
+p{
+    color:white;
+    margin:15px;
+    font-size:20px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+}
+
+#si{
+    background:#ff2f72;
+    color:white;
+}
+
+#no{
+    position:absolute;
+    background:#555;
+    color:white;
+}
+
+.corazon{
+    position:absolute;
+    color:#ff2f72;
+    animation:caer 5s linear infinite;
+    font-size:25px;
+}
+
+@keyframes caer{
+from{
+transform:translateY(-100px);
+}
+to{
+transform:translateY(110vh);
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>🥺 ¿Me perdonas? ❤️</h1>
+
+<p>
+Prometo aprender de mis errores.<br>
+No quiero perderte. 💖
+</p>
+
+<button id="si" onclick="gracias()">
+Sí, te perdono 💕
+</button>
+
+</div>
+
+<button id="no">No 😅</button>
+
+<script>
+
+const no=document.getElementById("no");
+
+function mover(){
+let x=Math.random()*(window.innerWidth-120);
+let y=Math.random()*(window.innerHeight-60);
+no.style.left=x+"px";
+no.style.top=y+"px";
+}
+
+mover();
+
+no.addEventListener("mouseover",mover);
+no.addEventListener("touchstart",function(e){
+e.preventDefault();
+mover();
+});
+
+function gracias(){
+document.body.innerHTML=`
+<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#ffb6d9;color:white;font-family:Arial;text-align:center;flex-direction:column;">
+<h1 style="font-size:55px;">🥹❤️</h1>
+<h2>¡Gracias por perdonarme!</h2>
+<p>Prometo demostrarte que valió la pena. 💖</p>
+</div>`;
+}
+
+setInterval(()=>{
+let c=document.createElement("div");
+c.innerHTML="❤️";
+c.className="corazon";
+c.style.left=Math.random()*100+"vw";
+c.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},6000);
+
+},250);
+
+</script>
+
+</body>
+</html>
